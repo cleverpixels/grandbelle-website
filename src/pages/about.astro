@@ -5,7 +5,7 @@ import Favicons from '../components/layout/Favicons.astro';
 import AnswerBand from '../components/bands/AnswerBand.astro';
 import LaneCards from '../components/bands/LaneCards.astro';
 import { cardFigure, RATE_CARD_NOTICE, TRANSIT, TRANSIT_SHORT } from '../data/rate-card.js';
-import { CONTACT_LINES, EMAIL, PHONE_LINES_LIVE } from '../data/contact.js';
+import { CONTACT_LINES, EMAIL, LAGOS_PHONE, PHONE_LINES_LIVE } from '../data/contact.js';
 import ContactLine from '../components/ContactLine.astro';
 import '../styles/global.css';
 
@@ -101,7 +101,7 @@ const laneCards = [
           </div>
           <div class="card">
             <h3 class="h4">Ikeja, Lagos</h3>
-            <p class="card__body">123 Toyin Street, Ikeja, Lagos, Nigeria.<br><a href="tel:+2348035137916"><span class="phone-num">+234 803 513 7916</span></a></p>
+            <p class="card__body">123 Toyin Street, Ikeja, Lagos, Nigeria.<br><a href={LAGOS_PHONE.href}><span class="phone-num">{LAGOS_PHONE.display}</span></a></p>
             <p class="card__meta">Import clearance, final leg, collection</p>
           </div>
           <div class="card">

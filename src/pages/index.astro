@@ -7,6 +7,7 @@ import QuotePromptBand from '../components/bands/QuotePromptBand.astro';
 import ServiceCard from '../components/bands/ServiceCard.astro';
 import LaneCards from '../components/bands/LaneCards.astro';
 import { cardFigure, RATE_CARD_NOTICE, TRANSIT, TRANSIT_SHORT } from '../data/rate-card.js';
+import { LAGOS_PHONE, OFFICE_LINES } from '../data/contact.js';
 import '../styles/global.css';
 
 const services = [
@@ -54,14 +55,39 @@ const faqs = [
   <main id="main">
     <AnswerBand
       eyebrow="United States to Nigeria and West Africa"
-      heading="Your consignment, from your door to theirs."
-      lead="Air freight, ocean freight, customs clearance, auto shipping, warehousing, and door-to-door delivery, run as one chain with one reference number."
+      heading="One company. Two offices. One reference number."
+      lead="From Valley Stream, New York to Ikeja, Lagos, one team carries your consignment the whole way, and one reference number follows it from door to door."
       facts={[
         { label: 'How much', figure: 'Instant estimate', description: 'Choose the service and the destination, then give the weight. The estimate appears straight away, with the inputs it used named underneath.' },
         { label: 'How long', figure: TRANSIT_SHORT.air, description: 'Business days by air, door to door. By sea, ' + TRANSIT.ocean + '. Indicative and confirmed with your quote.' },
       ]}
       showQuotePrompt={true}
-    />
+      contactLines={OFFICE_LINES}
+    >
+      <p class="body-sm answerband__note">Shipping a car? Vehicles go by sea, 3 to 4 weeks. <a href="/shipping-a-car/">See auto shipping.</a></p>
+    </AnswerBand>
+    <section class="band band--surface">
+      <div class="wrap band__inner">
+        <h2 class="h2">Who are you?</h2>
+        <div class="grid audience">
+          <article class="card stack">
+            <h3 class="h3">Sending from the United States</h3>
+            <p class="card__body">Drop off or ship your items to our Valley Stream warehouse. We consolidate, clear and deliver.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="/get-a-quote/">Get a quote</a>
+            </div>
+          </article>
+          <article class="card stack">
+            <h3 class="h3">Receiving in Nigeria</h3>
+            <p class="card__body">Waiting on a consignment or collecting in Lagos? Check your status, or call our Ikeja office on <span class="phone-num">{LAGOS_PHONE.display}</span>.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="/track/">Track a shipment</a>
+              <a class="btn btn--secondary" href={LAGOS_PHONE.href}>Call Lagos</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <QuotePromptBand />
     <section class="band" id="services">
       <div class="wrap band__inner">
@@ -139,3 +165,12 @@ const faqs = [
   <Footer />
 </body>
 </html>
+
+<style>
+  /* The two-audience entry: one column on a phone, two from 768px up. Two cards
+     only, so it cannot inherit .grid--cards (which goes to three at 1024px). */
+  .audience { grid-template-columns: 1fr; align-items: stretch; }
+  @media (min-width: 768px) {
+    .audience { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
