@@ -2,11 +2,9 @@
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Favicons from '../components/layout/Favicons.astro';
-import ContactLine from '../components/ContactLine.astro';
 import '../styles/global.css';
 import {
-  EMAIL,
-  PHONE_LINES_LIVE,
+  LAGOS_PHONE,
   SUPPORT_PHONE,
   WHATSAPP_PRIMARY,
 } from '../data/contact.js';
@@ -29,19 +27,55 @@ import {
     <section class="band">
       <div class="wrap band__inner stack">
         <p class="eyebrow">Shipment tracking</p>
-        <h1 class="h1">Shipment tracking is not available online yet.</h1>
-        <p class="lead">Until online tracking is available, contact us and we will confirm the status of your consignment for you.</p>
-        <p class="body-sm">Please have your consignment number ready, or the receipt we sent when your consignment was received.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href={WHATSAPP_PRIMARY.href}><ContactLine line={WHATSAPP_PRIMARY} /></a>
-          <a class="btn btn--secondary" href={EMAIL.href}>Email {EMAIL.display}</a>
-        </div>
-        {PHONE_LINES_LIVE && (
-          <p class="body-sm muted">Or call Support <span class="phone-num">{SUPPORT_PHONE.display}</span>.</p>
-        )}
+        <h1 class="h1">How to check your shipment</h1>
+        <ol class="how-steps">
+          <li>
+            <p class="body-sm">Have your reference number or the receipt we sent ready.</p>
+          </li>
+          <li>
+            <p class="body-sm">Message us on WhatsApp <a href={WHATSAPP_PRIMARY.href}><span class="phone-num">{WHATSAPP_PRIMARY.display}</span></a>, or call Support <a href={SUPPORT_PHONE.href}><span class="phone-num">{SUPPORT_PHONE.display}</span></a> (US) or <a href={LAGOS_PHONE.href}><span class="phone-num">{LAGOS_PHONE.display}</span></a> (Lagos).</p>
+          </li>
+          <li>
+            <p class="body-sm">We reply with where your consignment is.</p>
+          </li>
+        </ol>
+        {/* One element, so tracking go-live is a single deletion. */}
+        <p class="body-sm muted" data-online-tracking-coming>Online tracking is coming. This page will show your status here.</p>
       </div>
     </section>
   </main>
   <Footer />
 </body>
 </html>
+
+<style>
+  /* The how-to block: numbered steps drawn with a counter, the same shape the two
+     shop pages use, so the digit sits in its own column and the sentence (which
+     carries three telephone links) wraps beside it. */
+  .how-steps {
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--brand-space-4);
+    max-width: 68ch;
+  }
+  .how-steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: var(--brand-space-6) 1fr;
+    gap: var(--brand-space-3);
+    align-items: start;
+    color: var(--brand-muted);
+  }
+  .how-steps li::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--brand-font-body);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--brand-text-caption-size);
+    font-weight: var(--brand-text-label-weight);
+    line-height: var(--brand-text-body-leading);
+    color: var(--brand-primary);
+  }
+</style>

@@ -25,11 +25,13 @@
  * second number carried during the 2026-11 telephone outage was retired by the
  * owner on 2026-11-10 and must never reach a customer.
  *
- * NOT IN THIS FILE, DELIBERATELY
- * ------------------------------
- * The Lagos landline +234 803 513 7916 is unchanged and is left literal in
- * the footer and the About page: the owner has not asked for it to change.
- * See the card for the list of its places.
+ * THE LAGOS LINE
+ * --------------
+ * The Ikeja office line moved into this file on 2026-12-01 (card t_6f0abc39).
+ * It had been typed literally into the footer and the About page and was
+ * missing everywhere else. Both of those pages now render LAGOS_PHONE, so the
+ * text they show is unchanged, and every other contact block can use the same
+ * constant instead of copying the digits.
  */
 
 /** True now that the US telephone lines work again (owner, 2026-11-10). */
@@ -41,6 +43,18 @@ export const SUPPORT_PHONE = {
   display: '+1 (516) 256-5666',
   label: 'Support +1 (516) 256-5666',
   href: 'tel:+15162565666',
+};
+
+/**
+ * The Lagos office line (Ikeja). The number is unchanged; only its home in the
+ * source has moved here. `label` carries the "Lagos" word the footer shows, and
+ * `lineParts()` keeps the number itself in one unbreakable span.
+ */
+export const LAGOS_PHONE = {
+  role: null,
+  display: '+234 803 513 7916',
+  label: 'Lagos +234 803 513 7916',
+  href: 'tel:+2348035137916',
 };
 
 /**
@@ -68,6 +82,14 @@ export const WHATSAPP_PRIMARY = WHATSAPP_LINES[0];
 export const CONTACT_LINES = PHONE_LINES_LIVE
   ? [SUPPORT_PHONE, ...WHATSAPP_LINES]
   : WHATSAPP_LINES;
+
+/**
+ * The same list with the Lagos office line last: the US numbers first, then the
+ * Nigerian office. Every block that names both offices renders this one — the
+ * header bar and drawer, the home answer band, /track and the two shop pages —
+ * so "Lagos" is never typed twice with two different hrefs.
+ */
+export const OFFICE_LINES = [...CONTACT_LINES, LAGOS_PHONE];
 
 /** Label for a line, with the role in brackets where one is set. */
 export function lineLabel(line) {

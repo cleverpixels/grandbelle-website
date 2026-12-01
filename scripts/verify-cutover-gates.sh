@@ -274,4 +274,58 @@ for p in "$SHOP_PATH" "$RULES_PATH"; do
 done
 if [ -z "$g15" ]; then pass G15-one-whatsapp-button; else fail "G15-one-whatsapp-button on:$g15"; fi
 
+# G16 Wave 1 copy (owner approved 2026-11-30, card t_6f0abc39). Four separate
+# assertions, each pinned to an exact string so it fails when the copy is wrong
+# and not only when it is missing:
+#   G16a — the Lagos office line is a tel: link, rendered inside .phone-num (so it
+#          cannot break mid-number), on every page that names an office.
+#   G16b — the home hero carries the one-company promise as its h1.
+#   G16c — the home page carries the two-audience entry, each card with its button.
+#   G16d — /track explains how to check a shipment; the old "no online tracking"
+#          apology is gone, and the closing line sits in its own element
+#          (data-online-tracking-coming) for one-edit removal at go-live.
+LAGOS_HREF='tel:+2348035137916'
+LAGOS_TEXT='+234 803 513 7916'
+# Same number as an ERE: the span may carry Astro's data-astro-cid-* attribute,
+# and the leading + is a regex metacharacter, not a literal.
+LAGOS_TEXT_RE='\+234 803 513 7916'
+g16a=""
+for p in / /get-a-quote/ /track/ /shop-and-ship/ /what-can-i-ship/ /about/; do
+  body=$(curl -sL -m 30 "$BASE$p")
+  # (i) the site chrome — header bar and Menu drawer both live inside <header>.
+  hdr16=$(printf '%s' "$body" | tr '\n' ' ' | grep -o '<header class="site-header".*</header>' | head -1)
+  printf '%s' "$hdr16" | grep -qF "href=\"$LAGOS_HREF\"" || g16a="$g16a $p:no-header-link"
+  printf '%s' "$hdr16" | grep -qE "class=\"phone-num\"[^>]*>$LAGOS_TEXT_RE" || g16a="$g16a $p:no-header-nowrap"
+  # (ii) the page's own copy, with the header and the footer stripped out, so a
+  # footer-only line (the state before this card) cannot satisfy the check.
+  content=$(printf '%s' "$body" | tr '\n' ' ' | sed -e 's#<header class="site-header".*</header>##' -e 's#<div class="footer-markstrip">.*</footer>##')
+  printf '%s' "$content" | grep -qF "href=\"$LAGOS_HREF\"" || g16a="$g16a $p:no-content-link"
+  printf '%s' "$content" | grep -qE "class=\"phone-num\"[^>]*>$LAGOS_TEXT_RE" || g16a="$g16a $p:no-content-nowrap"
+done
+if [ -z "$g16a" ]; then pass G16a-lagos-tel-link; else fail "G16a-lagos-tel-link on:$g16a"; fi
+
+home16=$(curl -sL -m 30 "$BASE/")
+if printf '%s' "$home16" | grep -qF '<h1 class="h1">One company. Two offices. One reference number.</h1>'; then
+  pass G16b-home-h1; else fail G16b-home-h1; fi
+if printf '%s' "$home16" | grep -qF 'From Valley Stream, New York to Ikeja, Lagos, one team carries your consignment the whole way'; then
+  pass G16b-home-subline; else fail G16b-home-subline; fi
+
+g16c=""
+printf '%s' "$home16" | grep -qF 'Who are you?' || g16c="$g16c heading"
+printf '%s' "$home16" | grep -qF 'Sending from the United States' || g16c="$g16c sending-title"
+printf '%s' "$home16" | grep -qF 'class="btn btn--primary" href="/get-a-quote/"' || g16c="$g16c sending-button"
+printf '%s' "$home16" | grep -qF 'Receiving in Nigeria' || g16c="$g16c receiving-title"
+printf '%s' "$home16" | grep -qF 'class="btn btn--primary" href="/track/"' || g16c="$g16c receiving-track-button"
+printf '%s' "$home16" | grep -qF "class=\"btn btn--secondary\" href=\"$LAGOS_HREF\"" || g16c="$g16c receiving-call-button"
+printf '%s' "$home16" | grep -qF 'href="/shipping-a-car/"' || g16c="$g16c car-line"
+if [ -z "$g16c" ]; then pass G16c-home-two-audience; else fail "G16c-home-two-audience on:$g16c"; fi
+
+track16=$(curl -sL -m 30 "$BASE/track/")
+g16d=""
+printf '%s' "$track16" | grep -qF 'How to check your shipment' || g16d="$g16d heading"
+printf '%s' "$track16" | grep -qF 'We reply with where your consignment is.' || g16d="$g16d step-3"
+printf '%s' "$track16" | grep -qF 'data-online-tracking-coming' || g16d="$g16d closing-element"
+printf '%s' "$track16" | grep -qF 'not available online yet' && g16d="$g16d old-not-available-text"
+if [ -z "$g16d" ]; then pass G16d-track-how-to; else fail "G16d-track-how-to on:$g16d"; fi
+
 exit $failed

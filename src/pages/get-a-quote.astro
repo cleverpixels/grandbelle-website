@@ -7,6 +7,7 @@ import { cardFigure, RATE_CARD_NOTICE, TRANSIT, TRANSIT_SHORT } from '../data/ra
 import QuoteEstimator from '../components/QuoteEstimator.jsx';
 import ContactLine from '../components/ContactLine.astro';
 import {
+  LAGOS_PHONE,
   PHONE_LINES_LIVE,
   SUPPORT_PHONE,
   WHATSAPP_PRIMARY,
@@ -119,6 +120,7 @@ const laneCards = [
           ) : (
             <p class="body-sm">The estimate above is a figure, not a booking. Send it to the office on WhatsApp and they will confirm it: <span class="phone-num">{WHATSAPP_PRIMARY.display}</span>.</p>
           )}
+          <p class="body-sm"><a href={LAGOS_PHONE.href}><ContactLine line={LAGOS_PHONE} /></a></p>
         </div>
       </div>
     </section>

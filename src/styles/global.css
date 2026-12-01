@@ -710,6 +710,12 @@ a:focus-visible { outline: none; box-shadow: var(--brand-shadow-focus); }
 .answerband .stat__figure { color: #FFFFFF; }
 .answerband__text .eyebrow { font-weight: var(--brand-text-label-weight); }
 
+/* The line under the hero buttons (home page only: "Shipping a car?…"). It sits
+   on the dark ground, so it needs its own ink and link colour. */
+.answerband__note { color: var(--brand-blue-300); }
+.answerband__note a { color: var(--brand-dark-surface-link); text-decoration: underline; text-underline-offset: var(--brand-space-1); }
+.answerband__note a:hover, .answerband__note a:active { color: var(--brand-neutral-0); }
+
 /* T4: Accent band */
 .accent-band {
   background: var(--brand-accent);

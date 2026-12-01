@@ -1,10 +1,10 @@
 ---
 import {
-  CONTACT_LINES,
+  LAGOS_PHONE,
+  OFFICE_LINES,
   PHONE_LINES_LIVE,
   SUPPORT_PHONE,
   WHATSAPP_PRIMARY,
-  lineLabel,
 } from '../../data/contact.js';
 import ContactLine from '../ContactLine.astro';
 
@@ -60,13 +60,18 @@ const ariaCurrent = (href: string) => (href === currentPage ? 'page' : undefined
       </ul>
     </nav>
     <span class="nav__spacer"></span>
-    {PHONE_LINES_LIVE ? (
-      <a class="nav__support" href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.label}</a>
-    ) : (
-      <span class="nav__support nav__support--lines">
-        <a href={WHATSAPP_PRIMARY.href}>{lineLabel(WHATSAPP_PRIMARY)}</a>
-      </span>
-    )}
+    {/* The bar carries both offices from 1280px up, stacked in one column so the
+        slot is no wider than the longer number and cannot push the nav links or
+        the quote button onto a second row. Below 1280 it is display:none and the
+        same two lines are in the Menu drawer. */}
+    <span class="nav__support nav__support--lines">
+      {PHONE_LINES_LIVE ? (
+        <a href={SUPPORT_PHONE.href}><ContactLine line={SUPPORT_PHONE} /></a>
+      ) : (
+        <a href={WHATSAPP_PRIMARY.href}><ContactLine line={WHATSAPP_PRIMARY} /></a>
+      )}
+      <a href={LAGOS_PHONE.href}><ContactLine line={LAGOS_PHONE} /></a>
+    </span>
     <a class="btn btn--primary header__action" href={QUOTE_HREF}>Get a quote</a>
     <details class="drawer">
       <summary>Menu</summary>
@@ -78,7 +83,7 @@ const ariaCurrent = (href: string) => (href === currentPage ? 'page' : undefined
             </li>
           ))}
           <li><a class="nav__link" href={QUOTE_HREF} aria-current={ariaCurrent(QUOTE_HREF)}>Get a quote</a></li>
-          {CONTACT_LINES.map(line => (
+          {OFFICE_LINES.map(line => (
             <li><a class="nav__link" href={line.href}><ContactLine line={line} /></a></li>
           ))}
         </ul>

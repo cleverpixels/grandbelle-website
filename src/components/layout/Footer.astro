@@ -1,6 +1,6 @@
 ---
 import { RATE_CARD_FOOTER } from '../../data/rate-card.js';
-import { CONTACT_LINES, EMAIL } from '../../data/contact.js';
+import { CONTACT_LINES, EMAIL, LAGOS_PHONE } from '../../data/contact.js';
 import ContactLine from '../ContactLine.astro';
 ---
 
@@ -38,7 +38,7 @@ import ContactLine from '../ContactLine.astro';
           {CONTACT_LINES.map(line => (
             <li><a href={line.href}><ContactLine line={line} /></a></li>
           ))}
-          <li><a href="tel:+2348035137916">Lagos <span class="phone-num">+234 803 513 7916</span></a></li>
+          <li><a href={LAGOS_PHONE.href}><ContactLine line={LAGOS_PHONE} /></a></li>
           <li><a href={EMAIL.href}>{EMAIL.display}</a></li>
         </ul>
       </div>
