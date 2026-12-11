@@ -13,8 +13,14 @@ interface Props {
     highlight?: boolean;
   }[];
   showQuotePrompt?: boolean;
+  /**
+   * Which contact lines the "Prefer to talk" block renders. Defaults to the US
+   * lines; the home page passes OFFICE_LINES so the Lagos office is named there
+   * too. A page that has not opted in keeps the list it had.
+   */
+  contactLines?: { display: string; label: string; role?: string | null; href: string }[];
 }
-const { eyebrow, heading, lead, facts, showQuotePrompt = false } = Astro.props;
+const { eyebrow, heading, lead, facts, showQuotePrompt = false, contactLines = CONTACT_LINES } = Astro.props;
 ---
 
 <section class="answerband" aria-label="How much, how long, and where is it now">
@@ -32,6 +38,7 @@ const { eyebrow, heading, lead, facts, showQuotePrompt = false } = Astro.props;
         ))}
       </div>
       <p class="lead">{lead}</p>
+      <slot />
     </div>
 
     <div class="answerband__card">
@@ -49,7 +56,7 @@ const { eyebrow, heading, lead, facts, showQuotePrompt = false } = Astro.props;
       )}
       <div class="stack stack--tight">
         <p class="label">{PHONE_LINES_LIVE ? 'Prefer to talk' : 'Message the office'}</p>
-        {CONTACT_LINES.map(line => (
+        {contactLines.map(line => (
           <p class="body-sm"><a href={line.href}><ContactLine line={line} /></a></p>
         ))}
       </div>

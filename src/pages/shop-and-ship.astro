@@ -2,7 +2,7 @@
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Favicons from '../components/layout/Favicons.astro';
-import { WHATSAPP_LINES } from '../data/contact.js';
+import { LAGOS_PHONE, WHATSAPP_LINES } from '../data/contact.js';
 import ContactLine from '../components/ContactLine.astro';
 import '../styles/global.css';
 ---
@@ -99,6 +99,7 @@ import '../styles/global.css';
           ))}
         </div>
         <p class="body-sm"><a href="/what-can-i-ship/">See what you can and cannot ship</a></p>
+        <p class="body-sm"><a href={LAGOS_PHONE.href}><ContactLine line={LAGOS_PHONE} /></a></p>
       </div>
     </section>
   </main>
